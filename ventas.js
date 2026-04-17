@@ -15,19 +15,35 @@ function calcularComision(numeroVentas, PrecioProducto) {
 
 function calcular(){
 
-    let componenteSueldoBase = document.getElementById("txtSueldoBase");
-    let componenteVenta = document.getElementById("txtVentas");
-    let componentePrecio = document.getElementById("txtPrecio");
+    //let componenteSueldoBase = document.getElementById("txtSueldoBase");
+    //let componenteVenta = document.getElementById("txtVentas");
+    //let componentePrecio = document.getElementById("txtPrecio");
 
-    let txtSueldoBaseStr = componenteSueldoBase.value;
-    let txtVentasStr = componenteVenta.value;
-    let txtPrecioStr = componentePrecio.value;
+   // let txtSueldoBaseStr = componenteSueldoBase.value;
 
-    let sueldoBase = parseFloat(txtSueldoBaseStr);
-    let numeroVentas = parseFloat(txtVentasStr);
-    let PrecioProducto =parseFloat(txtPrecioStr);
+   let txtSueldoBaseStr =recuperarTexto("txtSueldoBase");
+   let numeroVentasStr =recuperarTexto("txtVentas");
+   let PrecioProductoStr =recuperarTexto("txtPrecio");
 
-    let comision = calcularComision(numeroVentas, PrecioProducto)
+
+
+    //let txtVentasStr = componenteVenta.value;
+    //let txtPrecioStr = componentePrecio.value;
+
+    //let sueldoBase = parseFloat(txtSueldoBaseStr);
+    //let numeroVentas = parseFloat(txtVentasStr);
+    //let PrecioProducto =parseFloat(txtPrecioStr);
+
+
+    let sueldoBase= recuperarFloat("txtSueldoBase");
+    let numeroVentas = recuperarFloat("txtVentas");
+    let PrecioProducto= recuperarFloat("txtPrecio");
+
+
+
+
+
+    let comision = calcularComision(numeroVentas, PrecioProducto);
 
     let total = sueldoBase + comision;
 
@@ -38,5 +54,5 @@ function calcular(){
     spSueldoBase.textContent =sueldoBase;
     spComision.textContent =comision;
     spTotal.textContent =total;
-    
+
 }
